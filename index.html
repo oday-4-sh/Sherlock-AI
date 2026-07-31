@@ -1,10 +1,74 @@
 <!DOCTYPE html>
 <html>
 <head>
-  <title>Sherlock AI</title>
+<title>Sherlock AI</title>
+<style>
+body {
+  font-family: Arial;
+  background: #111;
+  color: white;
+  text-align: center;
+  padding: 30px;
+}
+.box {
+  background: #222;
+  padding: 20px;
+  border-radius: 15px;
+}
+textarea {
+  width: 90%;
+  height: 120px;
+  margin: 10px;
+}
+button {
+  padding: 12px 25px;
+  font-size: 16px;
+  cursor: pointer;
+}
+#result {
+  margin-top: 20px;
+  background: #333;
+  padding: 15px;
+}
+</style>
 </head>
+
 <body>
-  <h1>Sherlock AI</h1>
-  <p>AI website for image and text analysis</p>
+
+<h1>🕵️ Sherlock AI</h1>
+<p>تحليل الكلام والصور والأدلة والاستنتاجات</p>
+
+<div class="box">
+
+<h3>اكتب الدليل أو الكلام</h3>
+
+<textarea id="text" placeholder="ضع النص هنا..."></textarea>
+
+<br>
+
+<input type="file">
+
+<br><br>
+
+<button onclick="analyze()">تحليل</button>
+
+<div id="result">
+النتيجة ستظهر هنا...
+</div>
+
+</div>
+
+
+<script>
+function analyze(){
+let text = document.getElementById("text").value;
+
+document.getElementById("result").innerHTML =
+"تحليل أولي:<br>" +
+"النص المدخل: " + text +
+"<br><br>سيتم ربط الذكاء الاصطناعي لاحقًا لإعطاء استنتاجات.";
+}
+</script>
+
 </body>
 </html>
