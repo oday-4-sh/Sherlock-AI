@@ -1,74 +1,38 @@
-<!DOCTYPE html>
-<html>
-<head>
+from pathlib import Path
+html="""<!DOCTYPE html>
+<html lang="ar"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Sherlock AI</title>
 <style>
-body {
-  font-family: Arial;
-  background: #111;
-  color: white;
-  text-align: center;
-  padding: 30px;
-}
-.box {
-  background: #222;
-  padding: 20px;
-  border-radius: 15px;
-}
-textarea {
-  width: 90%;
-  height: 120px;
-  margin: 10px;
-}
-button {
-  padding: 12px 25px;
-  font-size: 16px;
-  cursor: pointer;
-}
-#result {
-  margin-top: 20px;
-  background: #333;
-  padding: 15px;
-}
-</style>
-</head>
-
-<body>
-
+body{font-family:Arial;background:#111;color:#fff;margin:0;padding:20px}
+.card{max-width:900px;margin:auto;background:#1d1d1d;padding:20px;border-radius:12px}
+textarea,input{width:100%;margin:8px 0;padding:10px;border-radius:8px;border:1px solid #444;background:#222;color:#fff}
+button{padding:12px 18px;border:0;border-radius:8px;background:#2563eb;color:#fff;cursor:pointer}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.out{margin-top:20px;background:#222;padding:15px;border-radius:8px}
+</style></head>
+<body><div class="card">
 <h1>🕵️ Sherlock AI</h1>
-<p>تحليل الكلام والصور والأدلة والاستنتاجات</p>
-
-<div class="box">
-
-<h3>اكتب الدليل أو الكلام</h3>
-
-<textarea id="text" placeholder="ضع النص هنا..."></textarea>
-
-<br>
-
-<input type="file">
-
-<br><br>
-
+<p>واجهة تحقيق أولية قابلة للتطوير.</p>
+<label>القضية</label><input id="case">
+<label>الوصف / المحادثة</label><textarea id="txt"></textarea>
+<div class="grid">
+<div><label>التاريخ</label><input type="date"></div>
+<div><label>الوقت</label><input type="time"></div>
+</div>
+<label>رفع صور</label><input type="file" multiple accept="image/*">
 <button onclick="analyze()">تحليل</button>
-
-<div id="result">
-النتيجة ستظهر هنا...
+<div id="r" class="out">لا توجد نتائج بعد.</div>
 </div>
-
-</div>
-
-
 <script>
 function analyze(){
-let text = document.getElementById("text").value;
-
-document.getElementById("result").innerHTML =
-"تحليل أولي:<br>" +
-"النص المدخل: " + text +
-"<br><br>سيتم ربط الذكاء الاصطناعي لاحقًا لإعطاء استنتاجات.";
+const t=document.getElementById('txt').value.trim();
+document.getElementById('r').innerHTML=
+'<h3>النتائج الأولية</h3>'+
+'<b>الأدلة:</b><ul><li>تم استلام النص.</li></ul>'+
+'<b>الاستنتاجات:</b><ul><li>سيتم ربط الذكاء الاصطناعي لاحقًا.</li></ul>'+
+'<b>النص:</b><pre>'+t.replace(/</g,'&lt;')+'</pre>';
 }
-</script>
-
-</body>
-</html>
+</script></body></html>"""
+path="/mnt/data/index.html"
+Path(path).write_text(html,encoding="utf-8")
+print(path)
